@@ -70,6 +70,26 @@ Generates targeted outreach campaigns with messaging adapted by population, heal
 
 **Source:** [`campaign-generator.ts`](https://github.com/dougdevitre/access-to-health/blob/main/tools/campaign-generator.ts)
 
+## API Server
+
+A small REST server that exposes the scoring, ROI and campaign tools over HTTP for local development.
+
+```bash
+npm run serve   # http://127.0.0.1:3000
+```
+
+It starts with safe defaults:
+
+| Setting | Default | To change it |
+|---------|---------|--------------|
+| Who can reach it | This machine only (`127.0.0.1`) | Set `HOST=0.0.0.0` to accept outside connections |
+| Which web pages may call it | Pages served from this machine (`localhost`) | Set `ALLOWED_ORIGINS` to a comma-separated list, such as `https://health.example.org` |
+| Request size | 100 KB | Fixed in the code |
+
+The server has no sign-in and no rate limit. Before you host it for the public, put it behind a gateway that adds both.
+
+**Source:** [`api-server.ts`](https://github.com/dougdevitre/access-to-health/blob/main/tools/api-server.ts)
+
 ## Testing
 
 All tools have Jest tests in the `__tests__/` directory.
